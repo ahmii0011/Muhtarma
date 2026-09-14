@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Muhtarma Sanctuary 🏛️✨</title>
+    <style>
+        :root {
+            --bg-deep: #09030e;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --border-glow: rgba(212, 175, 55, 0.25);
+            --text-main: #f3e8ff;
+            --accent-gold: #d4af37;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+        body {
+            background: radial-gradient(circle at center, #1a0b2e 0%, var(--bg-deep) 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            padding: 20px;
+        }
+        .sanctuary-container {
+            background: var(--card-bg);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid var(--border-glow);
+            width: 100%;
+            max-width: 450px;
+            border-radius: 32px;
+            padding: 35px 25px;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.9), inset 0 0 20px rgba(212, 175, 55, 0.05);
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+        .emblem {
+            font-size: 45px;
+            margin-bottom: 12px;
+            animation: floatEmblem 4s ease-in-out infinite;
+        }
+        @keyframes floatEmblem {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-8px) scale(1.05); }
+        }
+        h1 {
+            font-size: 20px;
+            letter-spacing: 3px;
+            color: var(--accent-gold);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+        .subtitle {
+            font-size: 11px;
+            color: #9a8c98;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        .stage-box {
+            background: rgba(0, 0, 0, 0.45);
+            border-radius: 24px;
+            padding: 30px 22px;
+            min-height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            margin-bottom: 25px;
+            position: relative;
+            box-shadow: inset 0 4px 20px rgba(0, 0, 0, 0.6);
+        }
+        #stageText {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #fce7f3;
+            font-style: italic;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        .action-group {
+            display: flex;
+            gap: 12px;
+        }
+        .btn-royal {
+            background: linear-gradient(135deg, #d4af37, #aa7c11);
+            color: #000;
+            border: none;
+            flex: 2;
+            padding: 14px;
+            border-radius: 16px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+            transition: transform 0.2s, opacity 0.2s;
+            letter-spacing: 0.5px;
+        }
+        .btn-royal:active {
+            transform: scale(0.97);
+        }
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            flex: 1;
+            padding: 14px;
+            border-radius: 16px;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .index-indicator {
+            margin-top: 20px;
+            font-size: 11px;
+            color: #6b5b7b;
+            letter-spacing: 1px;
+        }
+        /* Cinematic Particle Styling */
+        .gold-particle {
+            position: absolute;
+            pointer-events: none;
+            animation: riseParticle 4s linear infinite;
+            z-index: 1;
+        }
+        @keyframes riseParticle {
+            0% { transform: translateY(105vh) scale(0.5); opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sanctuary-container">
+        <div class="emblem">🏛️✨</div>
+        <h1>Muhtarma Sanctuary</h1>
+        <div class="subtitle">Aesthetic Digital Archive</div>
+
+        <div class="stage-box">
+            <p id="stageText">"Aapka yun be-wajah yaad aana aur chehre par ek halki si muskaan chhod jana... Maano zindagi ke kisi khoobsurat safar ka sabse haseen hissa ho. 🥀"</p>
+        </div>
+
+        <div class="action-group">
+            <button class="btn-secondary" onclick="prevNote()">Peeche</button>
+            <button class="btn-royal" onclick="nextNote()">Agla Pehlu ✨</button>
+        </div>
+
+        <div class="index-indicator" id="indicator">Pehlu 1 / 5</div>
+    </div>
+
+    <script>
+        const collection = [
+            "\"Aapka yun be-wajah yaad aana aur chehre par ek halki si muskaan chhod jana... Maano zindagi ke kisi khoobsurat safar ka sabse haseen hissa ho. 🥀\"",
+            "\"Log kehte hain ke khubsurati sirf chehre mein hoti hai, par unhe kya pata ke asal sukoon toh aapki baaton aur aapki sadgi mein basta hai. ☕🤍\"",
+            "\"Fursat jab bhi milti hai kayanat ko, woh zaroor aapki muskaan banane mein waqt lagati hogi. Aap hasti ho toh lagta hai raunak aur badh gayi hai! 🌙✨\"",
+            "\"Anjaan raahon mein bhi agar aapka zikr ho jaye, toh dil ko ek alag hi apnapan mehsoos hota hai. Aap bas yunhi hamesha muskurati raho! 🦋💫\"",
+            "\"Tareeifein toh bohot hain aapke liye, par alfaas kam pad jaate hain. Aap jaisi ho, bas aisi hi bemisaal rehna hamesha! 👑💖\""
+        ];
+
+        let currentIndex = 0;
+
+        function updateContent() {
+            const textEl = document.getElementById("stageText");
+            textEl.style.opacity = 0;
+            textEl.style.transform = "translateY(8px)";
+
+            setTimeout(() => {
+                textEl.innerText = collection[currentIndex];
+                textEl.style.opacity = 1;
+                textEl.style.transform = "translateY(0)";
+                document.getElementById("indicator").innerText = `Pehlu ${currentIndex + 1} / ${collection.length}`;
+            }, 250);
+
+            spawnGoldParticle();
+        }
+
+        function nextNote() {
+            currentIndex = (currentIndex + 1) % collection.length;
+            updateContent();
+        }
+
+        function prevNote() {
+            currentIndex = (currentIndex - 1 + collection.length) % collection.length;
+            updateContent();
+        }
+
+        function spawnGoldParticle() {
+            const p = document.createElement("div");
+            p.classList.add("gold-particle");
+            p.innerHTML = Math.random() > 0.5 ? "✨" : "💫";
+            p.style.left = Math.random() * window.innerWidth + "px";
+            p.style.animationDuration = (Math.random() * 2 + 3) + "s";
+            p.style.fontSize = (Math.random() * 8 + 14) + "px";
+            document.body.appendChild(p);
+
+            setTimeout(() => p.remove(), 4000);
+        }
+
+        document.getElementById("stageText").style.transition = "opacity 0.25s ease, transform 0.25s ease";
+    </script>
+</body>
+</html>
