@@ -142,11 +142,23 @@
         <div id="message" class="hidden-msg">Aap bohot special ho Muhtarma! 🥰✨</div>
     </div>
 
+    <!-- Background Audio Element -->
+    <audio id="bg-music" loop>
+        <!-- Aap yahan kisi bhi MP3 song ka direct link laga sakte hain -->
+        <source src="https://www.bensound.com/bensound-music/bensound-tenderness.mp3" type="audio/mpeg">
+    </audio>
+
     <script>
         function giveFlower() {
             const flower = document.getElementById('flower');
             const message = document.getElementById('message');
             const dog = document.getElementById('dog');
+            const music = document.getElementById('bg-music');
+
+            // Play background music safely on click
+            music.play().catch(error => {
+                console.log("Audio play error:", error);
+            });
 
             // Move dog slightly forward and show flower
             dog.style.transform = "translateX(15px) scaleX(-1)";
